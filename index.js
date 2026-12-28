@@ -1,55 +1,3 @@
-// const contactForm = document.getElementById("contactForm");
-
-// // Create status message element.
-// const formStatus = document.createElement("p");
-// formStatus.setAttribute("role", "status");
-// formStatus.textContent = "";
-// // formStatus.hidden = true;
-
-// // const legend = contactForm.querySelector("legend");
-
-// // legend.insertAdjacentElement("afterend", formStatus);
-
-// const sendMessage = document.getElementById("sendMessage");
-
-// sendMessage.insertAdjacentElement("afterend", formStatus);
-
-// contactForm.addEventListener("submit", async function (event) {
-//   event.preventDefault();
-
-//   const name = document.getElementById("name").value.trim();
-//   const email = document.getElementById("email").value.trim();
-//   const message = document.getElementById("message").value.trim();
-
-//   //   if (!name && !email && !message) {
-//   //     formStatus.textContent =
-//   //       "Something went wrong. Please send an email directly to example@example.com.";
-
-//   //     return;
-//   //   }
-
-//   try {
-//     const response = await fetch(contactForm.action, {
-//       method: "POST",
-//       body: new FormData(contactForm),
-//       headers: {
-//         Accept: "application/json",
-//       },
-//     });
-
-//     if (response.ok) {
-//       formStatus.textContent = "Your message has been sent successfully.";
-//       contactForm.reset();
-//     } else {
-//       formStatus.textContent =
-//         "Something went wrong. Please send an email directly to example@example.com.";
-//     }
-//   } catch (error) {
-//     formStatus.textContent =
-//       "Something went wrong. Please send an email directly to example@example.com.";
-//   }
-// });
-
 const contactForm = document.getElementById("contactForm");
 
 // const name = document.getElementById("name");
@@ -100,7 +48,13 @@ function showError() {
   }
 
   if (!email.validity.valid) {
-    emailError.textContent = email.validationMessage;
+    if (email.validity.valueMissing) {
+      emailError.textContent = email.validationMessage;
+    } else if (email.validity.typeMismatch) {
+      emailError.textContent =
+        "Enter a valid email address, such as name@example.com.";
+    }
+
     email.setAttribute("aria-invalid", "true");
     email.style.backgroundColor = "#ffbbbb";
     email.style.borderColor = "#ffbbbb";
