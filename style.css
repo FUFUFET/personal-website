@@ -1,53 +1,107 @@
 html {
   margin: 0;
-
   overscroll-behavior: none;
 }
 
 body {
   margin: 0;
-
   background-color: #fafafa;
-  font-family: nunito;
+  font-family: "Nunito", sans-serif;
   font-size: 1.5rem;
 }
-header {
+
+header,
+footer {
+  min-height: 5rem;
   background-color: #1a1a1a;
+}
+
+/* Navigation */
+
+header,
+footer {
   display: grid;
   place-items: center;
+}
+
+header nav ul,
+footer nav ul {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  background-color: #1a1a1a;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* header nav ul {
+  height: 5em;
+} */
+
+/* footer nav ul {
+  height: 10rem;
+} */
+
+header nav ul li,
+footer nav ul li {
+  padding: 2rem;
 }
 
 a {
   color: #fff;
-  padding: 0.7rem;
+  padding: 0.3rem;
 }
+
 a:hover {
   background-color: #fff;
-  color: black;
+  color: #1a1a1a;
 }
-a:focus {
-  outline: #fff 2px solid;
+
+a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }
-#demo-main {
+
+/* Main content */
+
+h1,
+h2 {
+  display: grid;
+  place-self: center;
+}
+
+/* h2 {
+  margin: 1rem;
+} */
+
+p {
+  margin: 1rem;
+}
+
+/* main > p {
+  width: 60%;
+  margin-inline: auto;
+} */
+
+/* UI Demonstrations */
+
+.demo-main {
   display: grid;
   place-items: center;
 }
-main > ul {
-  display: flex;
-  justify-content: center;
-  width: 60%;
 
+.demo-main > ul {
+  display: flex;
   flex-direction: column;
+  justify-content: center;
+  /* width: 60%; */
 }
 
 .demo-link {
   display: inline-block;
-  /* padding: 10px 16px; */
   color: #164e80;
-  /* 
-  border: 1px solid #164e80;
-  border-radius: 6px;
-  text-decoration: none; */
   margin: 0.2rem;
 }
 
@@ -60,62 +114,36 @@ main > ul {
   outline: 2px solid #164e80;
   outline-offset: 2px;
 }
-h1 {
-  display: grid;
-  place-self: center;
-}
-h2 {
-  margin: 1rem;
-}
-main > p {
-  width: 60%;
-  margin-inline: auto;
-}
-p {
-  margin: 1rem;
+
+/* Contact form */
+
+fieldset {
+  border: none;
+  text-align: center;
+  margin-top: 2rem;
 }
 
-ul {
-  list-style: none;
+legend {
+  font-size: 2rem;
 }
 
-header > nav > ul {
-  display: flex;
-
-  justify-content: space-evenly;
-
-  background-color: #1a1a1a;
-
-  margin: 0;
-  padding: 0;
-  height: 5em;
-  align-items: center;
-}
-header > nav > ul > li {
-  padding: 2rem;
-}
 fieldset > ul {
   display: grid;
   place-items: center;
   padding: 0;
-}
-fieldset {
-  border: none;
-  text-align: center;
-}
-legend {
-  font-size: 2rem;
+  list-style: none;
 }
 
 .form-list {
   display: flex;
   flex-direction: column;
-
   width: 80%;
   max-width: 50rem;
   justify-content: center;
   text-align: left;
+  margin-top: 1rem;
 }
+
 input,
 textarea,
 button {
@@ -126,115 +154,92 @@ button {
   color: #1a1a1a;
   padding: 0.5rem;
 }
+
+input {
+  height: 2rem;
+}
+
 textarea {
   min-height: 12rem;
   resize: vertical;
 }
-input:focus,
-textarea:focus {
+
+input:focus-visible,
+textarea:focus-visible {
   outline: 2px solid #215e9f;
   outline-offset: 2px;
+}
+
+.a11y-statement {
+  margin: auto;
+  width: 60%;
 }
 
 #sendMessage {
   margin-bottom: 1rem;
 }
-#contact-title:hover {
-  background-color: #fff;
-  color: #215e9f;
-}
-footer {
-  background: #1a1a1a;
-}
-#email,
-#name,
-#subject {
-  height: 2rem;
-}
-
-footer > nav {
-  display: grid;
-  place-items: center;
-}
-footer > nav > ul {
-  display: flex;
-
-  justify-content: space-evenly;
+#sendMessage:hover {
   background-color: #1a1a1a;
+  color: #fafafa;
+}
+#sendMessage:focus-visible {
+  outline: 2px solid #215e9f;
+  outline-offset: 2px;
+}
+/* Footer */
 
-  margin: 0;
-  padding: 0;
-  height: 10rem;
-  align-items: center;
+footer > p {
+  color: #fff;
+  text-align: end;
+  margin-bottom: 0;
 }
 
-footer > nav > ul > li {
-  padding: 2rem;
-}
 img {
   max-width: 100%;
   height: auto;
 }
 
-footer > p {
-  /* display: grid;
-  justify-self: end; */
-  background-color: #1a1a1a;
-  color: #fff;
-  text-align: end;
+/* Responsive layout */
 
-  margin-bottom: 0;
-}
-
-@media (width <= 500px) {
+@media (width <= 640px) {
   body {
     font-size: 1rem;
-    /* min-height: 100vh; */
   }
-  header nav ul {
-    padding: 0;
 
-    height: 3rem;
+  header nav ul,
+  footer nav ul {
+    height: auto;
+  }
+
+  .a11y-statement {
+    width: 90%;
+  }
+
+  header nav ul li,
+  footer nav ul li {
+    margin: 0.5rem;
+    padding: 0;
   }
 
   a {
     padding: 0.2rem;
   }
-  header nav ul li {
-    margin: 0.5rem;
-    padding: 0;
-  }
-
-  /* header {
-    display: grid;
-    place-items: center;
-    
-  } */
 
   input,
-  textarea {
+  textarea,
+  button {
     font-size: 1rem;
   }
-  main > p {
-    width: 80%;
-  }
 
-  #email,
-  #name,
-  #subject {
+  input {
     height: 1rem;
   }
 
-  footer nav ul {
-    padding: 0;
+  main > p {
+    width: 90%;
+  }
 
-    height: 4rem;
-  }
-  footer nav ul li {
-    margin: 0.5rem;
-    padding: 0;
-  }
-  footer p {
+  footer > p {
     margin: 0;
     font-size: 0.6rem;
     text-align: center;
