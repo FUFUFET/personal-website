@@ -27,17 +27,25 @@
     </header>
     <main>
       <form
-        action="https://formspree.io/f/YOUR_FORM_ID"
+        action="https://formspree.io/f/xbgywdkk"
         method="POST"
         id="contactForm"
+        novalidate
       >
         <fieldset>
           <legend>Contact</legend>
+          <p>All fields are required.</p>
 
           <ul class="form-container">
             <li class="form-list">
               <label for="name">Name</label>
-              <input type="text" id="name" name="name" autocomplete="name" />
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                required
+              />
             </li>
 
             <li class="form-list">
@@ -47,12 +55,13 @@
                 id="email"
                 name="email"
                 autocomplete="email"
+                required
               />
             </li>
 
             <li class="form-list">
               <label for="message">Message</label>
-              <textarea id="message" name="message"></textarea>
+              <textarea id="message" name="message" required></textarea>
             </li>
           </ul>
 
