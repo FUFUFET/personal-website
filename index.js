@@ -38,13 +38,15 @@ function showError() {
   if (!nameInput.validity.valid) {
     nameError.textContent = nameInput.validationMessage;
     nameInput.setAttribute("aria-invalid", "true");
-    nameInput.style.backgroundColor = "#ffbbbb";
-    nameInput.style.borderColor = "#ffbbbb";
+    // nameInput.style.backgroundColor = "#ffbbbb";
+    nameInput.style.borderColor = "#A52A2A";
+    nameInput.style.borderWidth = "2px";
   } else {
     nameError.textContent = "";
     nameInput.removeAttribute("aria-invalid");
-    nameInput.style.backgroundColor = "";
+    // nameInput.style.backgroundColor = "";
     nameInput.style.borderColor = "";
+    nameInput.style.borderWidth = "";
   }
 
   if (!email.validity.valid) {
@@ -56,25 +58,29 @@ function showError() {
     }
 
     email.setAttribute("aria-invalid", "true");
-    email.style.backgroundColor = "#ffbbbb";
-    email.style.borderColor = "#ffbbbb";
+    // email.style.backgroundColor = "#ffbbbb";
+    email.style.borderColor = "#A52A2A";
+    email.style.borderWidth = "2px";
   } else {
     emailError.textContent = "";
     email.removeAttribute("aria-invalid");
-    email.style.backgroundColor = "";
+    // email.style.backgroundColor = "";
     email.style.borderColor = "";
+    email.style.borderWidth = "";
   }
 
   if (!message.validity.valid) {
     messageError.textContent = message.validationMessage;
     message.setAttribute("aria-invalid", "true");
-    message.style.backgroundColor = "#ffbbbb";
-    message.style.borderColor = "#ffbbbb";
+    // message.style.backgroundColor = "#ffbbbb";
+    message.style.borderColor = "#A52A2A";
+    message.style.borderWidth = "2px";
   } else {
     messageError.textContent = "";
     message.removeAttribute("aria-invalid");
-    message.style.backgroundColor = "";
+    // message.style.backgroundColor = "";
     message.style.borderColor = "";
+    message.style.borderWidth = "";
   }
 }
 
