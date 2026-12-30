@@ -10,6 +10,11 @@ body {
   font-size: 1.5rem;
 }
 
+nav a[aria-current="page"] {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
 header,
 footer {
   min-height: 5rem;
@@ -50,6 +55,7 @@ footer nav ul li {
 }
 
 a {
+  text-decoration: none;
   color: #fff;
   padding: 0.3rem;
 }
