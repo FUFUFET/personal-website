@@ -177,8 +177,12 @@ textarea:focus-visible {
 }
 
 .a11y-statement {
-  margin: auto;
+  margin: 5rem auto;
   width: 60%;
+}
+
+main {
+  margin: 5rem auto;
 }
 
 #sendMessage {
@@ -219,8 +223,15 @@ img {
 
   .a11y-statement {
     width: 90%;
+    margin: 2rem auto;
   }
 
+  .demo-main {
+    margin: 2rem auto;
+  }
+  main {
+    margin: 2rem auto;
+  }
   header nav ul li,
   footer nav ul li {
     margin: 0.5rem;
