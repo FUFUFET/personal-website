@@ -49,13 +49,16 @@ function showError() {
     nameInput.style.borderWidth = "";
   }
 
+  // if (!email.validity.valid) {
+  //   if (email.validity.valueMissing) {
+  //     emailError.textContent = email.validationMessage;
+  //   } else if (email.validity.typeMismatch) {
+  //     emailError.textContent =
+  //       "Enter a valid email address, such as name@example.com.";
+  //   }
+
   if (!email.validity.valid) {
-    if (email.validity.valueMissing) {
-      emailError.textContent = email.validationMessage;
-    } else if (email.validity.typeMismatch) {
-      emailError.textContent =
-        "Enter a valid email address, such as name@example.com.";
-    }
+    emailError.textContent = email.validationMessage;
 
     email.setAttribute("aria-invalid", "true");
     // email.style.backgroundColor = "#ffbbbb";
@@ -155,3 +158,10 @@ contactForm.addEventListener("submit", async function (event) {
     sendMessage.disabled = false;
   }
 });
+
+const currentYear = new Date().getFullYear();
+const copyrightYears = document.querySelectorAll(".copyright-year");
+
+for (let i = 0; i < copyrightYears.length; i++) {
+  copyrightYears[i].textContent = currentYear;
+}
