@@ -74,22 +74,15 @@ a:focus-visible {
 
 h1,
 h2 {
-  display: grid;
-  place-self: center;
+  
+ text-align: center;
 }
 
-/* h2 {
-  margin: 1rem;
-} */
+
 
 p {
   margin: 1rem;
 }
-
-/* main > p {
-  width: 60%;
-  margin-inline: auto;
-} */
 
 /* UI Demonstrations */
 
