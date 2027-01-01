@@ -21,6 +21,13 @@ footer {
   background-color: #1a1a1a;
 }
 
+.profile-image {
+  display: block;
+  width: 30%;
+  max-width: 300px;
+  height: auto;
+  margin: 0 auto;
+}
 /* Navigation */
 
 header,
@@ -74,11 +81,8 @@ a:focus-visible {
 
 h1,
 h2 {
-  
- text-align: center;
+  text-align: center;
 }
-
-
 
 p {
   margin: 1rem;
