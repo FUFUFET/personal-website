@@ -1,3 +1,10 @@
+const currentYear = new Date().getFullYear();
+const copyrightYears = document.querySelectorAll(".copyright-year");
+
+for (let i = 0; i < copyrightYears.length; i++) {
+  copyrightYears[i].textContent = currentYear;
+}
+
 const contactForm = document.getElementById("contactForm");
 
 // const name = document.getElementById("name");
@@ -158,10 +165,3 @@ contactForm.addEventListener("submit", async function (event) {
     sendMessage.disabled = false;
   }
 });
-
-const currentYear = new Date().getFullYear();
-const copyrightYears = document.querySelectorAll(".copyright-year");
-
-for (let i = 0; i < copyrightYears.length; i++) {
-  copyrightYears[i].textContent = currentYear;
-}
